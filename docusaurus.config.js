@@ -42,7 +42,10 @@ const config = {
             'https://github.com/PalisadoesFoundation/talawa-docs/tree/develop/docs',
         },
         theme: {
-          customCss: [require.resolve('./src/css/custom.css')],
+          // Include the repo's custom CSS so it is bundled into the built styles
+          // and the post-build script can copy the hashed file into
+          // `static/css/styles-latest.css`.
+          customCss: undefined
         },
       }),
     ],
@@ -184,7 +187,7 @@ const config = {
         defaultMode: "light",
         disableSwitch: false,
         respectPrefersColorScheme: true,
-      },      
+      },
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
